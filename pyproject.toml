@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "symphony-xts-mcp-agent"
+version = "0.1.0"
+description = "Independent read-only Symphony XTS MCP agent with local trend charts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Sreenivasulu Malkari"}]
+dependencies = ["mcp>=1.30,<2", "httpx>=0.28,<1", "pydantic>=2.11,<3", "uvicorn>=0.35,<1", "tzdata>=2025.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1", "build>=1.2,<2", "pip-audit>=2.9,<3"]
+
+[project.scripts]
+symphony-xts-mcp-agent = "symphony_xts_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/malkarisreenivasulu/symphony-xts-mcp-agent"
+Issues = "https://github.com/malkarisreenivasulu/symphony-xts-mcp-agent/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/symphony_xts_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/docs", "/scripts", "/.github", "/pyproject.toml", "/README.md", "/LICENSE", "/SECURITY.md", "/CONTRIBUTING.md", "/CHANGELOG.md", "/.gitignore"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
